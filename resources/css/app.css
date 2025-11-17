@@ -1,0 +1,515 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+:root {
+    --yellow: #FFCC00ED;
+    --dark: #3C3C3C;
+    --green: #0D9913;
+    --blue: #3981EE;
+    --red: #F40000;
+    --white: #FFFFFF;
+    --black: #000000;
+    --textBack: #eeeeee;
+    --pageTitle: clamp(1.375rem, 1.0979rem + 1.267vw, 3.125rem);
+    --subTitle: clamp(1.25rem, 1.052rem + 0.905vw, 2.5rem);
+    --text: clamp(0.75rem, 0.6906rem + 0.2715vw, 1.125rem);
+    --titleFont: 'Merriweather', serif;
+    --textFont: 'Manrope', sans-serif;
+}
+
+.site-header,
+.page,
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 25px 100px;
+    gap: 50px;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.pageTitle {
+    font-family: var(--titleFont);
+    font-size: var(--pageTitle);
+    font-weight: 700;
+    color: var(--black);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.subTitle {
+    font-family: var(--titleFont);
+    font-size: var(--subTitle);
+    font-weight: 500;
+    color: var(--black);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.text {
+    font-family: var(--textFont);
+    font-size: var(--text);
+    font-weight: 400;
+    color: var(--black);
+    margin: 0;
+    line-height: 1.75em;
+}
+
+.button {
+    font-family: var(--textFont);
+    font-weight: 600;
+    font-size: var(--text);
+    color: var(--black);
+    background-color: var(--yellow);
+    justify-content: center;
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+a {
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+}
+
+input,
+select,
+textarea {
+    flex-grow: 1;
+    padding: 10px;
+    font-family: var(--textFont);
+    font-weight: 500;
+    font-size: var(--text);
+    border: 1px solid var(--yellow);
+    border-radius: 10px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: none;
+}
+
+label {
+    font-family: var(--textFont);
+    font-weight: 500;
+    font-size: var(--text);
+    color: var(--dark);
+}
+
+ul,
+ol {
+    padding-left: 20px;
+}
+
+.productItem {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px;
+    border: 1px solid #b0bfd2;
+    border-radius: 20px;
+}
+
+.productItem .productIMG {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+.productItem .productTitle {
+    font-family: var(--textFont);
+    font-weight: 500;
+    font-size: var(--text);
+    color: var(--dark);
+}
+
+.productItem .priceWrapper,
+.productBanner .productPrice {
+    font-family: var(--textFont);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.productItem .priceWrapper .salePrice,
+.productBanner .productPrice .priceWrapper .salePrice {
+    font-weight: 700;
+    font-size: var(--text);
+    color: var(--black);
+}
+
+.productItem .priceWrapper .oldPrice,
+.productBanner .productPrice .priceWrapper .oldPrice {
+    font-weight: 500;
+    font-size: var(--text);
+    color: #aeb7c4;
+}
+
+.productItem .buttonWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.productItem .buttonWrapper .button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+/* Промо */
+.promo {
+    padding: 25px;
+    justify-content: center;
+    background-image: url('/public/images/promo.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 100% 0%;
+    height: 450px;
+    border-radius: 20px;
+}
+
+.promo .promoContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    width: 50%;
+}
+
+.promo .promoContent .button {
+    width: 350px;
+}
+
+.promo .promoContent .subTitle,
+.promo .promoContent .text {
+    color: var(--white);
+    text-align: left;
+    text-wrap: balance;
+}
+
+/* Почему выбирают нас?  */
+.whyUs .pageTitle,
+.whyUs .subTitle {
+    text-align: center;
+}
+
+.whyUs .content {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.whyUs .content .whyUsPhoto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.whyUs .iconWrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 25px;
+    padding: 25px;
+    background: var(--dark);
+    text-align: center;
+    color: var(--white);
+    border-radius: 10px;
+}
+
+.whyUs .iconWrapper .iconItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.whyUs .iconWrapper .iconItem .iconText {
+    color: var(--white);
+    line-height: 1.5em;
+}
+
+/* Отзывы */
+.review .swiper {
+    height: 350px;
+    border-radius: 10px;
+    border: 1px solid #58525CC4;
+}
+
+.review .subTitle {
+    text-align: center;
+}
+
+.review .reviewSwiper .swiper-wrapper .swiper-slide {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+}
+
+.review .reviewSwiper .swiper-wrapper .swiper-slide .reviewIMG {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.review .reviewSwiper .swiper-wrapper .swiper-slide .reviewContent {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.review .reviewSwiper .swiper-wrapper .swiper-slide .reviewContent .reviewTitle {
+    text-align: left;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--yellow) !important;
+}
+
+/* Подложка на текст */
+.textBack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px;
+    background-color: var(--textBack);
+    border-radius: 10px;
+}
+
+/* Контакты */
+.contacts {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.contacts .contactsContent {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contacts .contactsContent .text {
+    text-wrap: balance;
+}
+
+.contacts .contactsContent .phone,
+.contacts .contactsContent .mail,
+.contacts .contactsContent .adress {
+    font-family: var(--textFont);
+    font-size: var(--text);
+    font-weight: 500;
+    color: var(--black);
+}
+
+.contacts .contactsContent .phone {
+    font-weight: 700;
+}
+
+.contacts .contactsContent .social {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.contacts .contactsContent .rating {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+}
+
+.contacts iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+}
+
+/* Карусель с товаркой */
+.products .subTitle {
+    text-align: center;
+}
+
+.products .swiper {
+    margin: 0;
+    padding-bottom: 25px;
+}
+
+.swiper-slide {
+    transition: 0.5s;
+}
+
+.swiper-slide:not(.swiper-slide-active) {
+    transform: scale(0.85) !important;
+}
+
+.swiper-pagination {
+    bottom: 0px !important;
+}
+
+@media (max-width: 1440px) {
+
+    .site-header,
+    .page,
+    .site-footer {
+        padding: 25px 50px;
+    }
+
+    .page .container {
+        max-width: 100%;
+    }
+
+    /* Промо */
+    .promo {
+        height: 350px;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .site-header,
+    .page,
+    .site-footer {
+        padding: 25px;
+    }
+
+    /* Промо */
+    .promo {
+        background-image: none;
+        background-color: #1D1D1D;
+        height: auto;
+    }
+
+    .promo .promoContent {
+        width: 100%;
+        align-items: center;
+    }
+
+    .promo .promoContent .subTitle,
+    .promo .promoContent .text {
+        text-align: center;
+    }
+
+    /* Отзывы */
+    .review .swiper {
+        height: 300px;
+    }
+
+    .review .reviewSwiper .swiper-wrapper .swiper-slide {
+        grid-template-columns: 1fr;
+    }
+
+    .review .reviewSwiper .swiper-wrapper .swiper-slide .reviewIMG {
+        display: none;
+    }
+
+    .review .reviewSwiper .swiper-wrapper .swiper-slide {
+        padding: 10px;
+    }
+
+    /* Контакты */
+    .contacts {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .contacts .contactsContent .phone,
+    .contacts .contactsContent .mail,
+    .contacts .contactsContent .social,
+    .contacts .contactsContent .rating {
+        justify-content: center;
+    }
+
+    .contacts .contactsContent .pageTitle,
+    .contacts .contactsContent .subTitle,
+    .contacts .contactsContent .text,
+    .contacts .contactsContent .adress {
+        text-align: center;
+    }
+
+    .contacts iframe {
+        height: 350px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .site-header,
+    .page,
+    .site-footer {
+        padding: 25px 10px;
+        gap: 25px;
+    }
+
+    /* Промо */
+    .promo {
+        padding: 25px 10px;
+    }
+
+    .promo .promoContent .button {
+        width: 100%;
+    }
+
+    /* Почему выбирают нас?  */
+    .whyUs .iconWrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    /* Отзывы */
+    .review .reviewSwiper .swiper-wrapper .swiper-slide .reviewContent svg {
+        display: none;
+    }
+
+    .review .reviewSwiper .swiper-wrapper .swiper-slide .reviewContent {
+        gap: 10px;
+    }
+
+    .review .reviewSwiper .swiper-wrapper .swiper-slide .reviewContent .reviewTitle {
+        text-align: center;
+    }
+
+    /* Подложка на текст */
+    .textBack {
+        padding: 10px;
+    }
+
+    /* Контакты */
+    .contacts iframe {
+        height: 225px;
+    }
+}
